@@ -19,8 +19,13 @@
       plan: [3, 4, 5, 6, 5, 7, 6, 5, 4, 5, 3, 4, 2, 3, 3] }
   ];
   var NOTE_READY = '쌀 때 사고, 비쌀 때 파세요!';
-  var NOTE_OPEN = '과일 교환권은 한 사람 5장까지';
-  var NOTE_SELL = '구매 마감! 지금은 팔기만 가능';
+  var NOTE_OPEN = [            // 거래 중 6초마다 번갈아 표시
+    '쌀 때 사고, 비쌀 때 파세요!',
+    '과일 값은 2분마다 바뀌어요',
+    '3달란트에 사서 6달란트에 팔면 3달란트 이득!',
+    '과일 교환권은 한 사람 5장까지'
+  ];
+  var NOTE_SELL = '이제 사기는 끝! 가진 과일을 파세요';
   /* ===================================== */
 
   function rng(seed) {
@@ -168,7 +173,7 @@
 
     var news = $('news');
     news.classList.toggle('hot', live() && state.sellOnly);
-    $('newsText').textContent = state.status === 'ready' ? NOTE_READY : (live() && state.sellOnly) ? NOTE_SELL : NOTE_OPEN;
+    $('newsText').textContent = state.status === 'ready' ? NOTE_READY : (live() && state.sellOnly) ? NOTE_SELL : NOTE_OPEN[Math.floor(Date.now() / 6000) % NOTE_OPEN.length];
 
     $('overlay').hidden = !closed;
 
