@@ -1,0 +1,14 @@
+{
+  "name": "HIS 과일가게 시세판",
+  "short_name": "HIS 과일가게",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#FBF6E3",
+  "theme_color": "#FBF6E3",
+  "icons": [
+    { "src": "img/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>HIS 과일가게 시세판</title>
+<meta name="theme-color" content="#FBF6E3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HIS 과일가게">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-180.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="board">
+  <div class="stars" aria-hidden="true"></div>
+  <header class="top">
+    <img class="art" src="img/jesus-store.png" alt="과일가게 앞의 예수님">
+    <h1><img src="img/bells.png" alt="">HIS 과일가게</h1>
+    <div class="right">
+      <div class="now"><span class="state" id="state">준비</span><span class="round" id="round"></span></div>
+      <section class="timer" id="timer">
+        <span class="label" id="timerLabel">시작 전</span>
+        <span class="left" id="left">2:00</span>
+      </section>
+    </div>
+  </header>
+  <div class="bar" id="bar"><i id="barFill"></i></div>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="news" id="news">
+    <b id="newsTag">안내</b>
+    <p id="newsText"></p>
+  </section>
+
+  <div class="ops" id="ops" hidden>
+    <button class="main" id="btnStart" type="button">장 시작</button>
+    <button id="btnPause" type="button">멈춤</button>
+    <button id="btnNext" type="button">다음 가격</button>
+    <label for="jump">회차 <select id="jump"></select></label>
+    <button class="stop" id="btnBuyStop" type="button">구매 마감</button>
+    <button class="stop" id="btnClose" type="button">장 마감</button>
+    <button id="btnSheet" type="button">시세표</button>
+    <button id="btnFull" type="button">전체 화면</button>
+    <button id="btnReset" type="button">처음으로</button>
+    <label for="sound"><input type="checkbox" id="sound" checked>종소리</label>
+    <button id="btnLock" type="button">잠금</button>
+    <div class="ask" id="ask" hidden><span id="askText"></span> <button class="stop" id="btnAskYes" type="button">확인</button><button id="btnAskNo" type="button">취소</button></div>
+  </div>
+</div>
+
+<button class="key" id="key" type="button" aria-label="교사 조작"></button>
+
+<div class="pin" id="pin" hidden>
+  <div class="pinbox">
+    <p class="pintitle">교사 조작</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad">
+      <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+      <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+      <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+      <button type="button" data-k="x">닫기</button><button type="button">0</button><button type="button" data-k="b">지움</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="mid">
+    <h2>오늘 장사 끝!</h2>
+    <p class="gift">그 밤, 가장 귀한 선물이 오셨어요</p>
+  </div>
+  <div class="stars" aria-hidden="true"></div>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="head">
+    <h2>HIS 과일가게 시세표</h2>
+    <div class="ops"><button id="btnPrint" type="button">인쇄</button><button id="btnSheetClose" type="button">닫기</button></div>
+  </div>
+  <p>2분 간격 15회차(약 30분). 화면 고장 시 이 표로 진행. 학생 비공개.</p>
+  <div class="legend" id="legend"></div>
+  <div class="chartwrap" id="chart"></div>
+  <div class="tablewrap"><table id="sheetTable"></table></div>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
