@@ -1,7 +1,7 @@
 /* 오프라인 동작: 첫 접속 때 전부 저장, 이후 와이파이 없이 실행 */
-var CACHE = 'his-store-v6';
+var CACHE = 'his-store-v7';
 var FILES = [
-  './', 'index.html', 'style.css?v=6', 'app.js?v=6', 'manifest.json',
+  './', 'index.html', 'style.css?v=7', 'app.js?v=7', 'manifest.json',
   'img/apple.svg', 'img/grape.svg', 'img/pear.svg', 'img/tangerine.svg',
   'img/bells.png', 'img/jesus-store.png', 'img/icon-180.png', 'img/icon-512.png',
   'fonts/bagel.woff2', 'fonts/noto-500.woff2', 'fonts/noto-700.woff2', 'fonts/noto-900.woff2'

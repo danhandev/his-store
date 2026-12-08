@@ -177,6 +177,9 @@ body.unlocked .board { padding-bottom: 0; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
+/* 마감 화면 위에서도 교사 조작 버튼 사용 */
+.board > .ops { position: relative; z-index: 25; background: var(--paper); }
+
 /* 휴대폰 세로: 4칸을 한 줄씩 */
 @media (orientation: portrait) and (max-width: 700px) {
   .board { gap: 8px; }
