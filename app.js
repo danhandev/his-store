@@ -233,26 +233,16 @@
   $('btnAskYes').addEventListener('click', function () { $('ask').hidden = true; var f = pending; pending = null; if (f) f(); });
   $('btnAskNo').addEventListener('click', function () { $('ask').hidden = true; pending = null; });
 
-  /* 교사 조작 잠금: 오른쪽 아래 모서리 2초 누르기 → PIN */
+  /* 교사 조작 잠금: '관리자' 버튼 → PIN */
   var unlocked = false, idleTimer = null;
-  function lock() { unlocked = false; $('ops').hidden = true; $('ask').hidden = true; clearTimeout(idleTimer); }
+  function lock() { unlocked = false; $('ops').hidden = true; $('ask').hidden = true; document.body.classList.remove('unlocked'); clearTimeout(idleTimer); }
   function poke() {
     if (!unlocked) return;
     clearTimeout(idleTimer);
     idleTimer = setTimeout(lock, AUTO_LOCK * 1000);
   }
-  function unlock() { unlocked = true; $('ops').hidden = false; poke(); }
-  var holdT = null, key = $('key');
-  function holdStart(ev) {
-    ev.preventDefault();
-    if (unlocked) { lock(); return; }
-    key.classList.add('hold');
-    holdT = setTimeout(function () { key.classList.remove('hold'); openPin(); }, 2000);
-  }
-  function holdEnd() { clearTimeout(holdT); key.classList.remove('hold'); }
-  key.addEventListener('touchstart', holdStart, { passive: false });
-  key.addEventListener('mousedown', holdStart);
-  ['touchend', 'touchcancel', 'mouseup', 'mouseleave'].forEach(function (n) { key.addEventListener(n, holdEnd); });
+  function unlock() { unlocked = true; $('ops').hidden = false; document.body.classList.add('unlocked'); poke(); }
+  $('key').addEventListener('click', function () { openPin(); });
 
   var typed = '';
   function drawDots(bad) {
