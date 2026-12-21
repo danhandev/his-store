@@ -5,18 +5,18 @@
   var HALT = 20;        // 가격 변경 전 '잠깐 멈춤'(초)
   var PLAN = 15;        // 계획 회차(약 30분)
   var MAX = 45;         // 길어질 때 쓰는 예비 회차 포함 최대
-  var SEED = 20261222;
+  var SEED = 20261221;
   var AUTO_LOCK = 180;  // 교사 조작 자동 잠금(초)
 
   var FRUITS = [
     { id: 'apple', name: '사과', img: 'img/apple.svg', color: '#E0443E',
-      plan: [3, 7, 2, 8, 3, 9, 4, 1, 6, 10, 3, 7, 2, 5, 4] },
+      plan: [3, 6, 4, 7, 5, 4, 1, 7, 10, 5, 2, 8, 4, 9, 6] },
     { id: 'grape', name: '포도', img: 'img/grape.svg', color: '#7A4FB5',
-      plan: [3, 1, 8, 2, 7, 4, 9, 3, 6, 2, 8, 4, 7, 5, 10] },
+      plan: [3, 1, 2, 4, 3, 10, 6, 2, 7, 4, 9, 3, 6, 5, 10] },
     { id: 'tangerine', name: '귤', img: 'img/tangerine.svg', color: '#E98A15',
-      plan: [3, 8, 1, 9, 4, 2, 7, 10, 3, 6, 1, 8, 5, 9, 2] },
+      plan: [3, 7, 4, 6, 4, 9, 5, 10, 3, 8, 2, 6, 10, 7, 3] },
     { id: 'pear', name: '배', img: 'img/pear.svg', color: '#3E6B57',
-      plan: [3, 2, 9, 3, 7, 1, 6, 8, 2, 5, 9, 3, 10, 6, 7] }
+      plan: [3, 2, 1, 3, 2, 4, 8, 3, 1, 7, 10, 4, 8, 5, 7] }
   ];
   var NOTE_READY = '쌀 때 사고, 비쌀 때 파세요!';
   var NOTE_OPEN = [            // 거래 중 6초마다 번갈아 표시
