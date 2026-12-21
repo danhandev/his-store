@@ -5,18 +5,18 @@
   var HALT = 20;        // 가격 변경 전 '잠깐 멈춤'(초)
   var PLAN = 15;        // 계획 회차(약 30분)
   var MAX = 45;         // 길어질 때 쓰는 예비 회차 포함 최대
-  var SEED = 20261225;
+  var SEED = 20261221;
   var AUTO_LOCK = 180;  // 교사 조작 자동 잠금(초)
 
   var FRUITS = [
     { id: 'apple', name: '사과', img: 'img/apple.svg', color: '#E0443E',
-      plan: [3, 4, 5, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 8, 9] },
+      plan: [3, 6, 2, 5, 9, 4, 1, 7, 10, 5, 2, 8, 4, 9, 6] },
     { id: 'grape', name: '포도', img: 'img/grape.svg', color: '#7A4FB5',
-      plan: [3, 2, 4, 5, 3, 4, 6, 5, 7, 6, 4, 5, 7, 5, 6] },
+      plan: [3, 1, 5, 8, 3, 10, 6, 2, 7, 4, 9, 3, 6, 1, 4] },
     { id: 'tangerine', name: '귤', img: 'img/tangerine.svg', color: '#E98A15',
-      plan: [3, 2, 4, 5, 6, 8, 7, 9, 10, 8, 6, 5, 3, 2, 2] },
+      plan: [3, 7, 4, 1, 6, 9, 5, 10, 3, 8, 2, 6, 10, 7, 3] },
     { id: 'pear', name: '배', img: 'img/pear.svg', color: '#3E6B57',
-      plan: [3, 4, 5, 6, 5, 7, 6, 5, 4, 5, 3, 4, 2, 3, 3] }
+      plan: [3, 5, 9, 6, 2, 4, 8, 3, 1, 7, 10, 4, 8, 5, 9] }
   ];
   var NOTE_READY = '쌀 때 사고, 비쌀 때 파세요!';
   var NOTE_OPEN = [            // 거래 중 6초마다 번갈아 표시
@@ -40,10 +40,13 @@
   var PATHS = (function () {
     var r = rng(SEED), paths = {};
     FRUITS.forEach(function (f) {
-      var p = f.plan.slice(), last = p[PLAN - 1];
+      var p = f.plan.slice();
       for (var i = PLAN; i < MAX; i++) {
-        var d = Math.floor(r() * 3) - 1;
-        p.push(clamp(p[i - 1] + d, Math.max(1, last - 1), Math.min(10, last + 1)));
+        var d = 0;
+        while (Math.abs(d) < 2) d = Math.floor(r() * 11) - 5;   // 2~5달란트씩 오르내림
+        var v = p[i - 1] + d;
+        if (v < 1 || v > 10) v = p[i - 1] - d;                  // 범위 밖이면 반대로
+        p.push(clamp(v, 1, 10));
       }
       paths[f.id] = p;
     });
