@@ -10,13 +10,13 @@
 
   var FRUITS = [
     { id: 'apple', name: '사과', img: 'img/apple.svg', color: '#E0443E',
-      plan: [3, 6, 4, 7, 5, 4, 1, 7, 10, 5, 2, 8, 4, 9, 6] },
+      plan: [3, 5, 6, 4, 6, 8, 9, 7, 10, 8, 6, 4, 5, 3, 4] },
     { id: 'grape', name: '포도', img: 'img/grape.svg', color: '#7A4FB5',
-      plan: [3, 1, 2, 4, 3, 10, 6, 2, 7, 4, 9, 3, 6, 5, 10] },
+      plan: [3, 2, 1, 2, 4, 3, 5, 6, 4, 6, 7, 6, 8, 9, 10] },
     { id: 'tangerine', name: '귤', img: 'img/tangerine.svg', color: '#E98A15',
-      plan: [3, 7, 4, 6, 4, 9, 5, 10, 3, 8, 2, 6, 10, 7, 3] },
+      plan: [3, 6, 4, 7, 8, 10, 9, 7, 8, 5, 4, 2, 3, 1, 2] },
     { id: 'pear', name: '배', img: 'img/pear.svg', color: '#3E6B57',
-      plan: [3, 2, 1, 3, 2, 4, 8, 3, 1, 7, 10, 4, 8, 5, 7] }
+      plan: [3, 2, 4, 3, 5, 6, 8, 7, 9, 10, 8, 9, 6, 5, 7] }
   ];
   var NOTE_READY = '쌀 때 사고, 비쌀 때 파세요!';
   var NOTE_OPEN = [            // 거래 중 6초마다 번갈아 표시
